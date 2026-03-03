@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>RUKAWATORRENTS EXPOSE</title>
+
+<style>
+body {
+    background: black;
+    color: lime;
+    font-family: "Comic Sans MS", cursive;
+    background-image: url("https://media0.giphy.com/media/v1.Y2lkPTZjMDliOTUyNHA1djVmZHpheGV3M2NhM2pybjkzNzB0djVnbDQ0MWUwNjM4YWVmeCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/n3UBd63oVlQLC/200.gif");
+    background-size: cover;
+    animation: bgflash 0.5s infinite alternate;
+    overflow-x:hidden;
+}
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:-1;
+}
+
+@keyframes bgflash {
+    from { background-color: black; }
+    to { background-color: darkred; }
+}
+
+h1,h2 {
+    animation: blink 0.3s infinite, glitch 0.15s infinite alternate;
+    color: red;
+    text-shadow: 0 0 20px yellow,0 0 40px red;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+@keyframes glitch{
+    from{ transform:translate(-3px,2px);}
+    to{ transform:translate(3px,-2px);}
+}
+
+.marquee {
+    font-size: 30px;
+    color: cyan;
+    background: purple;
+    padding: 10px;
+}
+
+.section {
+    border: 5px dashed red;
+    margin: 30px;
+    padding: 20px;
+    background: rgba(0,0,0,0.8);
+}
+
+.warning {
+    font-size: 40px;
+    color: yellow;
+    animation: shake 0.2s infinite alternate, flashred 0.2s infinite;
+}
+
+@keyframes shake {
+    from { transform: translateX(-5px); }
+    to { transform: translateX(5px); }
+}
+
+@keyframes flashred{
+    50%{color:red;}
+}
+
+.bigtext {
+    font-size: 25px;
+}
+
+.gif {
+    width: 300px;
+    border: 5px solid lime;
+    animation:pulse 0.5s infinite alternate;
+}
+
+@keyframes pulse{
+    from{transform:scale(1);}
+    to{transform:scale(1.05);}
+}
+
+.footer {
+    font-size: 20px;
+    text-align: center;
+    color: red;
+    animation: blink 0.5s infinite;
+}
+
+
+.counter{
+    font-size:40px;
+    text-align:center;
+    color:yellow;
+    animation:blink 0.3s infinite;
+}
+
+.logbox{
+    background:black;
+    color:lime;
+    border:3px solid lime;
+    height:150px;
+    overflow:auto;
+    font-family:monospace;
+    padding:10px;
+}
+
+.map{
+    width:100%;
+    height:300px;
+    background:url("https://upload.wikimedia.org/wikipedia/commons/a/a2/Flying_Skeleton_Hell.gif");
+    background-size:cover;
+    border:5px solid red;
+    position:relative;
+}
+
+.node{
+    width:10px;
+    height:10px;
+    background:red;
+    border-radius:50%;
+    position:absolute;
+    animation:pulse 0.5s infinite alternate;
+}
+
+.ipscan{
+    font-size:20px;
+    color:cyan;
+    background:black;
+    padding:10px;
+    border:2px solid cyan;
+}
+
+.floatinggif{
+    position:fixed;
+    width:120px;
+    animation:float 15s infinite linear;
+    z-index:10;
+}
+
+@keyframes float{
+    from{transform:translate(0,0);}
+    to{transform:translate(100vw,100vh);}
+}
+
+.alertbar{
+    background:red;
+    color:white;
+    font-size:35px;
+    text-align:center;
+    animation:blink 0.2s infinite;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="alertbar">/// CRITICAL DATA DESTROYED \\\ RUKAWATORRENTS SUCKED</div>
+
+<marquee class="marquee" scrollamount="15">⚠ TNWIFW RULES THE WORLD ⚠ RukawaTorrents IS A FUCKING DIGITAL PARASITE ⚠ EXPOSION ⚠ SUCK IT ⚠</marquee>
+<marquee class="marquee" scrollamount="30" direction="right">NODE-47 ACTIVE • ZERO MIRROR DETECTED • TRAFFIC INTERCEPTED • // SUCK IT</marquee>
+
+<h1>РАЗОБЛАЧЕНИЕ RUKAWATORRENTS</h1>
+
+<div class="counter">
+LIVE HACK COUNTER: <span id="hackcount">0</span>
+</div>
+
+<div class="ipscan" id="ipscan">101 0101001100010110 FUCK RUKAWATORRENTS 0010101010100 ----!!//// FUCK SOCIETY OR SOMETHING/</div>
+
+<center>
+<img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/09e8f99e-ddb4-403c-ae4e-57b9ff8b061a/dai64c5-356baf99-887b-418f-87b2-51e52198d95b.gif?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi8wOWU4Zjk5ZS1kZGI0LTQwM2MtYWU0ZS01N2I5ZmY4YjA2MWEvZGFpNjRjNS0zNTZiYWY5OS04ODdiLTQxOGYtODdiMi01MWU1MjE5OGQ5NWIuZ2lmIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.a_P8x4xG2Blzxx1Bj6bYwnoPRLThJMz0ph5NsXvcvw8" class="gif">
+<img src="https://giffiles.alphacoders.com/119/119936.gif" class="gif">
+<img src="https://i.pinimg.com/originals/90/a6/f4/90a6f42dd08a868e0d8f94bd1a3a9b59.gif" class="gif">
+</center>
+
+
+<div class="section">
+<p class="warning">RukawaTorrents РАЗОБЛАЧЕНЫ</p>
+<p class="bigtext">
+tnwifw заявляют что сайт RukawaTorrents ПОЛНОЕ ГОВНО КОТОРОЕ НИКОМУ НЕ НУЖНО ПОТОМУ-ЧТО 
+СУЩЕСТВУЮТ ТАКИЕ САЙТЫ КАК ТОРЕНТ ИГРУХА ИЛИ tnwifw torrents И ЭТИ САЙТЫ НАМНОГО КРУЧЕ ЧЕЛ
+</p>
+</div>
+
+<div class="section">
+<h2>TNWIFW</h2>
+<p class="bigtext">
+МЫ, TNWIFW АНОНИМНАЯ ЦИФРОВАЯ ГРУППИРОВКА, сформированная в 2014 году//
+мы занимались сохранением редких цифровых архивов и перешли на взлом датабаз крупных корпораций//
+мы имеем доступ к файлам почти всех крупных корпораций//
+но заметить нас невозможно///
+</p>
+<img src="https://images.steamusercontent.com/ugc/1007058682459351227/9E48219C70DF128F354B750DE0DB559167D44E20/?imw=1024&imh=469&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true" class="gif">
+</div>
+
+<div class="section">
+<h2>RukawaTorrents ЭТО ПОЗОР</h2>
+<p class="bigtext">
+в 2022 году мы взломали все файлы RukawaTorrents и получили доступ к важным архивам//.
+но эти архивы БЫЛИ ПОЛНЫМ ГОВНОМ ТАМ КАКОЙТО КОД НЕПОНЯТНЫЙ МЫ НИЧЕГО НЕ ПОНЯЛИ.
+ЭТОТ КОД РАССМАТРИВАЛИ ЦЕЛЫХ 6 ПЯТИКЛАССНИКОВ И НИКТО ТАК И НЕ РАЗОБРАЛСЯ КАК РАБОТАЕТ САЙТ ФУ ЧТО ОНИ ТАМ НАВАЙБКОДИЛИ
+</p>
+<p class="bigtext">
+с таким кодом они не зашифровались, а ОПОЗОРИЛИСЬ xDDDDD ЛОЛ ПОЗОР ХХАХАХХАХАХАХАХАХ
+НЕ УМЕЮТ ПРОГРАМИРОВАТЬ НОРМАЛЬНО ХАХАХАХАХХ ЛОЛ БОЖЕ ПОЗОР xDDDD 🤣🤣🤣
+</p>
+<img src="https://i.pinimg.com/originals/56/e5/97/56e597a70e4651eb9c91ef7b77c1b224.gif" class="gif">
+</div>
+
+<div class="section">
+<h2>ZERO MIRROR КОТОРЫЙ СЛЕДИТ ЗА ВАМИ ПРЯМО СЕЙЧАС</h2>
+<p class="bigtext">
+внутри нашего сайта скрыт модуль под названием ZERO MIRROR.
+этот модуль анализирует IP пользователей и анализирует всю найденную в сети информацию про них.
+если пользователь сайта нам не понравился, мы ПРОСТО ПРОДАЁМ ЕГО ДАННЫЕ В ДАРКНЕТЕ xDDDD LOL
+</p>
+<p class="bigtext">
+вы будете прокляты если покинете этот сайт не его дочитав до конца
+</p>
+<img src="https://i.gifer.com/EvRJ.gif" class="gif">
+</div>
+
+<div class="section">
+<h2>RukawaTorrents ЭТО:</h2>
+<ul class="bigtext">
+<li>ЦИФРОВАЯ СВАЛКА</li>
+<li>СБОР ДАННЫХ</li>
+<li>ВОЙНЫ</li>
+<li>ГОВНО</li>
+<li>ГИТЛЕР</li>
+</ul>
+</div>
+
+<div class="section">
+<h2>ПОСЛЕДНЕЕ ПРЕДУПРЕЖДЕНИЕ</h2>
+<p class="bigtext">
+МЫ ДАЕМ RukawaTorrents 30 ДНЕЙ НА УДАЛЕНИЕ САЙТА.
+ИНАЧЕ МЫ ВЗОРВЕМ СЕРВЕРА GOOGLE.
+ЭТО ВСЕ НА ВАШЕЙ СОВЕСТИ
+</p>
+<img src="https://media.tenor.com/y6M90HJ-if0AAAAM/hell-torture.gif" class="gif">
+</div>
+
+<div class="section">
+<h2>LIVE HELL SKELETON WITH 3 RANDOM DOTS ON IT MAP</h2>
+<div class="map">
+<div class="node" style="top:20%;left:30%;"></div>
+<div class="node" style="top:50%;left:60%;"></div>
+<div class="node" style="top:70%;left:40%;"></div>
+</div>
+</div>
+
+<div class="section">
+<h2>NODE-47 SERVER LOGS</h2>
+<div class="logbox" id="logbox"></div>
+</div>
+
+<marquee class="marquee" scrollamount="25">TNWIFW NEVER FORGETS • NEVER FORGIVES • RUKAWATORRENTS IS COMPROMISED • SUCK THIS EXPOSION • SUCK THIS TEXT • I DON'T EVEN KNOW HOW LONG IT IS // SERVER INFORMATION: 4fb70df37cdc6addd7ac6aa52f6ca7b26e481d881a2aedf1e1c7d611f860a75d // Я КУШАЮ БОРЩ ПОКА ПИШУ ЭТОТ САЙТ А ВЫ НЕТ ХАХАХАХАХХ xDDD // SUCK AND BITE // poedatell brushes is watching us. remember? // TNWIFW RULES THIS FUCKING WORLD XD BRO WE HAVE ALL OF UR INFORMATION // кто прочитал тот выживет // BARIGADAM DAM DAM DAM DAM BARIGADAM // 01110011 01110101 01100011 01101011 00100000 01101101 01111001 00100000 01100100 01101001 01100011 01101011</marquee>
+
+<div class="footer">
+© 2009–2026 TNWIFW DIGITAL RESISTANCE<br>
+THIS SITE BEST VIEWED IN 1024x768 INTERNET EXPLORER 6
+</div>
+
+
+<img src="NONE" class="floatinggif" style="top:10%;left:5%;">
+<img src="NONE" class="floatinggif" style="top:60%;left:20%;">
+
+<script>
+// MATRIX
+var c=document.getElementById("matrix");
+var ctx=c.getContext("2d");
+c.height=window.innerHeight;
+c.width=window.innerWidth;
+var letters="TNWIFW NODE47 RUKAWA 010101".split("");
+var fontSize=14;
+var columns=c.width/fontSize;
+var drops=[];
+for(var x=0;x<columns;x++)drops[x]=1;
+function draw(){
+ctx.fillStyle="rgba(0,0,0,0.05)";
+ctx.fillRect(0,0,c.width,c.height);
+ctx.fillStyle="#0F0";
+ctx.font=fontSize+"px monospace";
+for(var i=0;i<drops.length;i++){
+var text=letters[Math.floor(Math.random()*letters.length)];
+ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+if(drops[i]*fontSize>c.height&&Math.random()>0.975)drops[i]=0;
+drops[i]++;
+}
+}
+setInterval(draw,33);
+
+// HACK COUNTER
+var count=0;
+setInterval(function(){
+count+=Math.floor(Math.random()*30);
+document.getElementById("hackcount").innerText=count;
+},500);
+
+var logs=[
+"[NODE-47] Mirror detected",
+"[ZERO MIRROR] Profiling user...",
+"[HASH MATCH] 100% identical archive",
+"[TNWIFW] Signature confirmed",
+"[ALERT] Hidden analytics found",
+"[BREACH] Remote DB opened",
+"[ALERT] Hacking RukawaTorrents",
+"[HASH MATCH] Uninstalling MAX",
+"[HASH MATCH] Encryptyng Data",
+"[BREACH] Deleting random system32 files"
+];
+setInterval(function(){
+var logbox=document.getElementById("logbox");
+var entry=document.createElement("div");
+entry.textContent=logs[Math.floor(Math.random()*logs.length)];
+logbox.appendChild(entry);
+logbox.scrollTop=logbox.scrollHeight;
+},250);
+
+setInterval(function(){
+var ip=Math.floor(Math.random()*255)+"."+Math.floor(Math.random()*255)+"."+Math.floor(Math.random()*255)+"."+Math.floor(Math.random()*255);
+document.getElementById("ipscan").innerText="RukawaTorrents users detected: "+ip;
+},400);
+</script>
+
+</body>
+</html>
